@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Flashcard Studio</title>
+    <title>Flashcard Studio • Smart Feedback</title>
     <style>
         * {
             margin: 0;
@@ -12,21 +12,19 @@
         }
 
         body {
-            background: #f2f4f7;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
-            color: #1a2a2f;
+            background: #f1f5f9;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+            color: #0a2c33;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
         .app {
-            max-width: 1440px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 2rem 2rem 3rem;
         }
 
-        /* header – clean, architectural */
         .header {
             margin-bottom: 2.5rem;
             display: flex;
@@ -34,113 +32,117 @@
             align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            border-bottom: 1px solid #e2e8f0;
             padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
 
         .title-section h1 {
-            font-size: 1.75rem;
-            font-weight: 590;
+            font-size: 2rem;
+            font-weight: 620;
             letter-spacing: -0.02em;
-            color: #0f2a30;
-            margin-bottom: 0.25rem;
+            background: linear-gradient(135deg, #1a4e5c, #2c7f6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.3rem;
         }
 
         .title-section p {
             font-size: 0.85rem;
-            color: #617e8c;
-            font-weight: 440;
-        }
-
-        .badge {
-            background: transparent;
-            border: 1px solid #e0e8ed;
-            border-radius: 100px;
-            padding: 0.3rem 1rem 0.3rem 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            font-size: 0.75rem;
-            color: #457b8a;
+            color: #5b7e8c;
             font-weight: 460;
         }
 
-        .badge img {
-            height: 28px;
-            width: auto;
-            border-radius: 8px;
+        .badge {
+            background: rgba(255,255,240,0.7);
+            backdrop-filter: blur(2px);
+            border: 1px solid #dce5ec;
+            border-radius: 60px;
+            padding: 0.3rem 1rem 0.3rem 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.75rem;
+            color: #2c6e6b;
+            font-weight: 500;
         }
 
-        /* two-column grid */
+        .badge img {
+            height: 26px;
+            width: auto;
+            border-radius: 12px;
+        }
+
         .dashboard {
             display: grid;
             grid-template-columns: 1fr 1.65fr;
-            gap: 1.8rem;
+            gap: 2rem;
         }
 
-        /* cards */
         .card {
-            background: #ffffff;
-            border-radius: 1.5rem;
-            border: 1px solid #eef2f6;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 6px 12px rgba(0, 0, 0, 0.02);
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 2rem;
+            border: 1px solid rgba(210, 225, 235, 0.6);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s ease;
             overflow: hidden;
-            transition: box-shadow 0.2s;
         }
 
         .card:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 20px 30px -12px rgba(0, 32, 32, 0.08);
+            border-color: #cbdde6;
         }
 
         .card-header {
-            padding: 1.2rem 1.5rem 0;
+            padding: 1.3rem 1.8rem 0;
             font-size: 0.7rem;
-            font-weight: 590;
+            font-weight: 620;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #7a98a8;
-            border-bottom: 1px solid #f0f4f9;
+            letter-spacing: 0.06em;
+            color: #578b97;
+            border-bottom: 1px solid #ecf3f8;
             padding-bottom: 0.75rem;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.2rem;
         }
 
         .card-content {
-            padding: 1.5rem;
+            padding: 1.6rem 1.8rem 1.8rem;
         }
 
-        /* form elements */
         .field {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.6rem;
         }
 
         .field-label {
-            font-size: 0.75rem;
-            font-weight: 520;
-            color: #3a6778;
-            margin-bottom: 0.5rem;
-            display: block;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #3a6e7c;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             text-transform: uppercase;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
         }
 
         textarea {
             width: 100%;
-            padding: 0.9rem 1rem;
+            padding: 1rem 1.2rem;
             font-size: 0.9rem;
             font-family: inherit;
-            background: #fdfdfe;
-            border: 1px solid #e3eaf0;
-            border-radius: 1rem;
-            transition: all 0.2s;
+            background: #fefefe;
+            border: 1.5px solid #e5edf2;
+            border-radius: 1.3rem;
+            transition: 0.2s;
             resize: vertical;
             line-height: 1.5;
-            color: #1f3e48;
+            color: #1d4e5c;
         }
 
         textarea:focus {
             outline: none;
-            border-color: #9bb7c5;
-            box-shadow: 0 0 0 3px rgba(100, 130, 145, 0.08);
+            border-color: #78b0bd;
+            box-shadow: 0 0 0 4px rgba(90, 150, 150, 0.08);
         }
 
         .row-flex {
@@ -149,190 +151,282 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 1rem;
-            margin: 1rem 0 1.6rem;
+            margin: 1rem 0 1.5rem;
         }
 
         .count-selector {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
-            background: #fbfcfd;
-            padding: 0.2rem 0;
+            gap: 1rem;
+            background: #fafdff;
+            padding: 0.2rem 0.2rem;
         }
 
         .count-selector span {
             font-size: 0.8rem;
-            color: #3c6e7e;
-            font-weight: 470;
+            font-weight: 520;
+            color: #2e6c76;
         }
 
         .count-input {
-            width: 70px;
-            padding: 0.45rem 0;
+            width: 75px;
+            padding: 0.5rem 0;
             text-align: center;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid #dfe7ed;
-            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 550;
+            border: 1.5px solid #dee9f0;
+            border-radius: 60px;
             background: white;
+            transition: 0.2s;
+        }
+
+        .count-input:focus {
+            border-color: #68a5b5;
+            outline: none;
         }
 
         button {
-            background: #1f5a68;
+            background: #1d6b6f;
             border: none;
             color: white;
-            font-weight: 500;
+            font-weight: 570;
             font-size: 0.85rem;
-            padding: 0.7rem 1.5rem;
-            border-radius: 2rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: 3rem;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             font-family: inherit;
             letter-spacing: -0.2px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.05);
         }
 
         button.primary-btn {
-            background: #1f5a68;
+            background: linear-gradient(105deg, #196c6b, #1f8572);
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
+            gap: 0.6rem;
+            font-weight: 580;
         }
 
         button.primary-btn:hover {
-            background: #134753;
+            background: linear-gradient(105deg, #0f5b5a, #166e5e);
             transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(25, 108, 107, 0.25);
         }
 
         .status {
-            font-size: 0.72rem;
-            margin-top: 1rem;
-            padding: 0.6rem 0.9rem;
-            background: #f7fafc;
-            border-radius: 1rem;
-            color: #527b8a;
-            border: 1px solid #edf2f6;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            padding: 0.7rem 1rem;
+            background: #f5fafd;
+            border-radius: 1.2rem;
+            color: #41707e;
+            border: 1px solid #e3edf3;
+            font-weight: 470;
         }
 
-        /* quiz styling – crisp, minimal */
+        /* QUIZ STYLES */
         .quiz-question {
-            font-size: 1.2rem;
-            font-weight: 510;
+            font-size: 1.35rem;
+            font-weight: 590;
             line-height: 1.4;
-            margin-bottom: 1.5rem;
-            color: #102e38;
+            margin-bottom: 1.8rem;
+            color: #103e48;
+            background: #f9fefc;
+            padding: 0.4rem 0rem;
+            border-left: 4px solid #6dc1b0;
+            padding-left: 1rem;
             letter-spacing: -0.2px;
         }
 
         .options-list {
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
-            margin-bottom: 1.6rem;
+            gap: 0.85rem;
+            margin-bottom: 1.2rem;
         }
 
         .option-btn {
             background: #ffffff;
-            border: 1px solid #e1e9ef;
-            border-radius: 3rem;
-            padding: 0.75rem 1.2rem;
-            font-size: 0.85rem;
-            font-weight: 470;
+            border: 1px solid #e2ecf2;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.4rem;
+            font-size: 0.9rem;
+            font-weight: 490;
             text-align: left;
             cursor: pointer;
-            transition: all 0.18s;
-            color: #254f5e;
+            transition: all 0.2s ease;
+            color: #1a5d68;
             font-family: inherit;
             width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .option-prefix {
+            font-weight: 650;
+            background: #eef4f8;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #2f7a7a;
+            transition: 0.1s;
+        }
+
+        .option-text {
+            flex: 1;
         }
 
         .option-btn:hover:not(:disabled) {
-            background: #f6fafd;
-            border-color: #cbdbe0;
-            transform: translateX(2px);
+            background: #f6fdfb;
+            border-color: #bcd5df;
+            transform: scale(1.01) translateX(3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
         }
 
+        .option-correct-highlight {
+            background: #e2f6f0 !important;
+            border-left: 5px solid #1e9f7a !important;
+            border-color: #bae2d4 !important;
+            box-shadow: 0 0 0 1px #a3decb inset, 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .option-wrong-highlight {
+            background: #fff0ec !important;
+            border-left: 5px solid #e4745a !important;
+            border-color: #fad8cf !important;
+        }
+
+        /* ENHANCED FEEDBACK with explanation */
         .feedback-block {
-            margin-top: 0.75rem;
-            padding: 0.75rem 1rem;
-            border-radius: 1rem;
-            font-size: 0.8rem;
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 1.2rem;
+            font-size: 0.85rem;
             font-weight: 460;
-            background: #fafcfd;
-            border-left: 3px solid;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
         }
 
         .feedback-correct {
-            background: #eff7f3;
-            border-left-color: #2c7a64;
-            color: #1e5946;
+            background: #e6f4ef;
+            border-left: 3px solid #2c9b7a;
+            color: #1d6e58;
         }
 
         .feedback-wrong {
-            background: #fef5f2;
-            border-left-color: #c5614f;
-            color: #aa4f3e;
+            background: #fef6f2;
+            border-left: 3px solid #e28d72;
+            color: #b4573f;
+        }
+
+        .feedback-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        .feedback-icon {
+            font-weight: 600;
+            min-width: 24px;
+        }
+
+        .feedback-text {
+            flex: 1;
+        }
+
+        .explanation-text {
+            font-size: 0.8rem;
+            color: #5f7e89;
+            margin-top: 0.25rem;
+            padding-left: 0.2rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 0.6rem;
+            margin-top: 0.2rem;
+        }
+
+        .correct-answer-badge {
+            background: #daf2e9;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 550;
+            color: #1c745e;
+            display: inline-block;
+        }
+
+        .wrong-choice-note {
+            font-size: 0.8rem;
+            color: #b6604a;
+            margin-top: 0.2rem;
         }
 
         .quiz-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 1rem;
-            padding-top: 0.75rem;
-            border-top: 1px solid #edf2f7;
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e6eef4;
         }
 
         .score-text {
-            font-size: 0.72rem;
-            background: #f0f4f9;
-            padding: 0.3rem 0.9rem;
-            border-radius: 2rem;
-            color: #386a7a;
-            font-weight: 500;
+            font-size: 0.75rem;
+            background: #eef3f8;
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            color: #2a7280;
+            font-weight: 590;
         }
 
         .next-action {
-            background: #2c5d6b;
-            padding: 0.45rem 1.2rem;
+            background: #2b7d7a;
+            padding: 0.5rem 1.4rem;
             font-size: 0.75rem;
             border-radius: 2rem;
+            font-weight: 550;
         }
 
         .next-action:hover {
-            background: #1d4856;
+            background: #1c6461;
+            transform: translateY(-1px);
         }
 
         .empty-state {
             text-align: center;
-            padding: 2.8rem 1.5rem;
-            color: #88a3b2;
-            font-size: 0.85rem;
-            background: #fbfdfe;
-            border-radius: 1.2rem;
-            border: 1px solid #eef2f6;
+            padding: 3rem 1.5rem;
+            color: #8aaebd;
+            font-size: 0.9rem;
+            background: #fcfefd;
+            border-radius: 1.5rem;
+            border: 1px dashed #cde0e8;
         }
 
         .restart-btn {
-            background: #2c5d6b;
+            background: #2f7e7a;
             margin-top: 1rem;
-            padding: 0.5rem 1.5rem;
+            padding: 0.6rem 1.8rem;
             font-size: 0.8rem;
+            border-radius: 2.5rem;
         }
 
         @media (max-width: 780px) {
-            .app {
-                padding: 1.2rem;
-            }
-            .dashboard {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+            .app { padding: 1rem; }
+            .dashboard { grid-template-columns: 1fr; gap: 1.6rem; }
+            .card-content { padding: 1.2rem; }
+            .quiz-question { font-size: 1.2rem; }
         }
 
         .loader-dot {
@@ -354,11 +448,6 @@
             cursor: not-allowed;
             transform: none;
         }
-
-        input:focus-visible, button:focus-visible {
-            outline: 2px solid #7fa1b0;
-            outline-offset: 2px;
-        }
     </style>
 </head>
 <body>
@@ -366,42 +455,40 @@
     <div class="header">
         <div class="title-section">
             <h1>Flashcard Studio</h1>
-            <p>Generera intelligenta quiz från dina anteckningar</p>
+            <p>AI-quiz med förklaringar — lär dig varför</p>
         </div>
         <div class="badge">
             <img src="https://pluggklar.se/assets/pluggklar-dashboard-preview-ok8z5mGE.png" alt="Pluggklar">
-            <span>pluggklar · inspiration</span>
+            <span>pluggklar · förklarande feedback</span>
         </div>
     </div>
 
     <div class="dashboard">
-        <!-- vänster: inputpanel -->
         <div class="card">
-            <div class="card-header">KÄLLMATERIAL</div>
+            <div class="card-header">✧ KÄLLMATERIAL ✧</div>
             <div class="card-content">
                 <div class="field">
-                    <label class="field-label">Textunderlag</label>
+                    <label class="field-label">📄 Textunderlag</label>
                     <textarea id="sourceText" rows="6" placeholder="Klistra in studietext, artiklar eller anteckningar...&#10;Exempel: Sverige har fyra grundlagar: regeringsformen, successionsordningen, tryckfrihetsförordningen och yttrandefrihetsgrundlagen. Riksdagen har 349 ledamöter och stiftar lagar, medan regeringen leder landet. Demokratin bygger på fria val och medborgerliga rättigheter."></textarea>
                 </div>
 
                 <div class="row-flex">
                     <div class="count-selector">
-                        <span>Antal frågor</span>
-                        <input type="number" id="flashcardCount" class="count-input" min="1" max="8" value="3" step="1">
+                        <span>🔢 Antal frågor</span>
+                        <input type="number" id="flashcardCount" class="count-input" min="1" max="6" value="3" step="1">
                     </div>
                 </div>
 
-                <button id="generateBtn" class="primary-btn">Generera flashcards</button>
-                <div id="statusMsg" class="status">Skapa ditt första set — AI:n formar frågor på svenska.</div>
+                <button id="generateBtn" class="primary-btn">✨ Generera flashcards</button>
+                <div id="statusMsg" class="status">🌟 Skapa ditt första set — AI formar quiz med förklaringar.</div>
             </div>
         </div>
 
-        <!-- höger: quizpanel -->
         <div class="card">
-            <div class="card-header">FLASHCARD-QUIZ</div>
+            <div class="card-header">⚡ FLASHCARD · QUIZ</div>
             <div class="card-content" id="quizContainer">
                 <div class="empty-state">
-                    Inga flashcards ännu<br>
+                    🧠 Inga flashcards ännu<br>
                     Skapa ditt första set till vänster
                 </div>
             </div>
@@ -414,37 +501,39 @@
     const OPENROUTER_API_KEY = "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";
     const MODEL = "nvidia/nemotron-3-super-120b-a12b:free";
 
-    // DOM-element
     const generateBtn = document.getElementById('generateBtn');
     const sourceTextarea = document.getElementById('sourceText');
     const countInput = document.getElementById('flashcardCount');
     const quizContainer = document.getElementById('quizContainer');
     const statusDiv = document.getElementById('statusMsg');
 
-    // App-state
-    let flashcards = [];            // { question, options: [], correctAnswer }
+    // Extended card structure with explanation field
+    let flashcards = [];      // each: { question, options, correctAnswer, explanation }
     let currentIndex = 0;
     let totalScore = 0;
     let isAnswerLocked = false;
     let currentCorrectAnswer = "";
+    let currentExplanation = "";
+    let currentQuestionText = "";
 
-    // ================ API-ANROP (svenska flashcards) ================
+    // ================ API-ANROP med förklaringar ================
     async function fetchFlashcardsFromAI(userText, numberOfCards) {
-        const systemInstruction = `Du är en pedagogisk expert som skapar flervalsfrågor på svenska. 
+        const systemInstruction = `Du är en pedagogisk expert som skapar flervalsfrågor på svenska med pedagogiska förklaringar.
 Returnera endast en giltig JSON-array med exakt ${numberOfCards} objekt.
 Varje objekt måste ha följande struktur:
 {
   "question": "fråga på svenska",
   "options": ["alternativ A", "alternativ B", "alternativ C", "alternativ D"],
-  "correctAnswer": "det korrekta alternativet (exakt samma sträng som i options)"
+  "correctAnswer": "det korrekta alternativet (exakt samma sträng som i options)",
+  "explanation": "En kort, tydlig förklaring på 1-2 meningar om varför detta är rätt svar, baserat på texten. Nämn gärna vad som står i texten."
 }
-Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla alternativ ska vara trovärdiga men endast ett korrekt. Inga förklaringar utanför JSON.`;
+Frågorna ska testa förståelse ur texten. Alla alternativ ska vara trovärdiga. Förklaringen ska vara informativ men koncis.`;
 
-        const userPrompt = `Text:\n"""\n${userText}\n"""\n\nSkapa ${numberOfCards} flervalsfrågor baserade på texten ovan.`;
+        const userPrompt = `Text:\n"""\n${userText}\n"""\n\nSkapa ${numberOfCards} flervalsfrågor med förklaringar baserade på texten ovan.`;
 
         try {
-            statusDiv.innerHTML = "Analyserar text och skapar frågor...";
-            statusDiv.style.background = "#f4f9fe";
+            statusDiv.innerHTML = "🧠 Genererar frågor med smarta förklaringar...";
+            statusDiv.style.background = "#f0f9fe";
 
             const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
                 method: "POST",
@@ -459,8 +548,8 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
                         { role: "user", content: userPrompt }
                     ],
                     reasoning: { enabled: true },
-                    temperature: 0.45,
-                    max_tokens: 2100
+                    temperature: 0.5,
+                    max_tokens: 2500
                 })
             });
 
@@ -472,7 +561,6 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
             const data = await response.json();
             let rawContent = data.choices?.[0]?.message?.content || "";
 
-            // extrahera JSON-array robust
             let jsonString = "";
             const arrayMatch = rawContent.match(/\[\s*\{[\s\S]*\}\s*\]/);
             if (arrayMatch) {
@@ -489,14 +577,16 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
             const validCards = parsed.slice(0, numberOfCards).map(card => {
                 let opts = card.options;
                 if (!Array.isArray(opts) || opts.length !== 4) {
-                    opts = ["Alternativ ett", "Alternativ två", "Alternativ tre", "Alternativ fyra"];
+                    opts = ["Alternativ A", "Alternativ B", "Alternativ C", "Alternativ D"];
                 }
                 let correct = card.correctAnswer;
                 if (!correct || !opts.includes(correct)) correct = opts[0];
+                let explanation = card.explanation || "Baserat på textinnehållet är detta det korrekta alternativet.";
                 return {
                     question: card.question || "Fråga saknas",
                     options: opts,
-                    correctAnswer: correct
+                    correctAnswer: correct,
+                    explanation: explanation
                 };
             });
 
@@ -505,51 +595,51 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
 
         } catch (err) {
             console.warn(err);
-            statusDiv.innerHTML = `⚠️ Kunde inte anropa AI: ${err.message}. Använder anpassade exempelfrågor.`;
-            statusDiv.style.background = "#fff5f0";
+            statusDiv.innerHTML = `⚠️ Kunde inte anropa AI: ${err.message}. Använder exempelfrågor med förklaringar.`;
+            statusDiv.style.background = "#fff5ef";
             return generateDemoFlashcards(userText, numberOfCards);
         }
     }
 
-    // reserv-fallbacks som känns relevanta och seriösa
     function generateDemoFlashcards(text, desiredCount) {
         const demo = [];
-        const snippet = text.length > 180 ? text.substring(0, 180) + "…" : text;
-        for (let i = 0; i < Math.min(desiredCount, 6); i++) {
+        const snippet = text.length > 140 ? text.substring(0, 140) + "…" : text;
+        for (let i = 0; i < Math.min(desiredCount, 5); i++) {
             demo.push({
-                question: `Baserat på textinnehållet: "${snippet}" — vilket påstående är mest korrekt?`,
+                question: `📌 Baserat på texten: "${snippet}" — vilket påstående är mest korrekt?`,
                 options: [
-                    "Texten betonar historiska sammanhang",
-                    "Informationen pekar på tekniska processer",
-                    "Centrala fakta ur materialet återges",
-                    "Slutsatser utan stöd i texten"
+                    "Texten fokuserar på historiska händelser",
+                    "Informationen beskriver tekniska processer",
+                    "Centrala fakta ur texten återges korrekt",
+                    "Slutsatser utan stöd i materialet"
                 ],
-                correctAnswer: "Centrala fakta ur materialet återges"
+                correctAnswer: "Centrala fakta ur texten återges korrekt",
+                explanation: `I texten framgår att informationen handlar om konkreta fakta som "${text.substring(0, 60)}...". Därför är alternativet om centrala fakta mest förankrat i underlaget.`
             });
         }
         if (demo.length === 0) demo.push({
-            question: "Vad är textens huvudsakliga ämne?",
-            options: ["Samhällsvetenskap", "Naturvetenskap", "Ekonomi", "Kulturarv"],
-            correctAnswer: "Samhällsvetenskap"
+            question: "Vad är textens huvudsakliga tema?",
+            options: ["Samhällsstruktur", "Naturvetenskap", "Ekonomi", "Teknik"],
+            correctAnswer: "Samhällsstruktur",
+            explanation: "Texten diskuterar grundlagar, riksdag och regering vilket rör samhällets uppbyggnad."
         });
         return demo;
     }
 
-    // ======================= RENDERING AV QUIZ =======================
+    // ========== RENDER MED FÖRKLARANDE FEEDBACK ==========
     function renderCurrentFlashcard() {
         if (!flashcards.length) {
-            quizContainer.innerHTML = `<div class="empty-state">Skapa flashcards via vänsterpanelen</div>`;
+            quizContainer.innerHTML = `<div class="empty-state">📚 Skapa flashcards via vänsterpanelen</div>`;
             return;
         }
 
         if (currentIndex >= flashcards.length) {
-            // Slutresultat
             quizContainer.innerHTML = `
-                <div style="text-align: center; padding: 1.8rem;">
-                    <div style="font-size: 1rem; font-weight: 470; margin-bottom: 0.5rem; color: #346c7a;">Avslutat</div>
-                    <div style="font-size: 2rem; font-weight: 530; margin-bottom: 0.5rem;">${totalScore} / ${flashcards.length}</div>
-                    <div style="color: #628d9c; margin-bottom: 1.5rem;">rätt svar</div>
-                    <button id="restartQuiz" class="restart-btn">Starta om quizet</button>
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 1.2rem; font-weight: 560; margin-bottom: 0.6rem; color: #2f7b78;">🏆 Avslutat</div>
+                    <div style="font-size: 2.8rem; font-weight: 640; margin-bottom: 0.3rem; background: linear-gradient(145deg, #236b64, #198070); background-clip: text; -webkit-background-clip: text; color: transparent;">${totalScore} / ${flashcards.length}</div>
+                    <div style="color: #628f9b; margin-bottom: 1.5rem;">rätt svar</div>
+                    <button id="restartQuiz" class="restart-btn">🔄 Starta om quizet</button>
                 </div>
             `;
             const restart = document.getElementById('restartQuiz');
@@ -562,12 +652,20 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
 
         const card = flashcards[currentIndex];
         currentCorrectAnswer = card.correctAnswer;
+        currentExplanation = card.explanation || "Detta är rätt svar enligt textunderlaget.";
+        currentQuestionText = card.question;
         isAnswerLocked = false;
 
         let optionsHtml = "";
+        const prefixes = ["A", "B", "C", "D"];
         card.options.forEach((opt, idx) => {
-            const prefix = String.fromCharCode(65 + idx);
-            optionsHtml += `<button class="option-btn" data-opt-value="${escapeHtml(opt)}">${prefix}. ${escapeHtml(opt)}</button>`;
+            const prefixLetter = prefixes[idx] || String.fromCharCode(65+idx);
+            optionsHtml += `
+                <button class="option-btn" data-opt-value="${escapeHtml(opt)}">
+                    <span class="option-prefix">${prefixLetter}</span>
+                    <span class="option-text">${escapeHtml(opt)}</span>
+                </button>
+            `;
         });
 
         const quizHtml = `
@@ -577,8 +675,8 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
             </div>
             <div id="feedbackMsg"></div>
             <div class="quiz-footer">
-                <span class="score-text">${totalScore} / ${flashcards.length} rätt</span>
-                <button id="nextCardBtn" class="next-action" style="display: none;">Nästa kort</button>
+                <span class="score-text">⭐ ${totalScore} / ${flashcards.length} rätt</span>
+                <button id="nextCardBtn" class="next-action" style="display: none;">Nästa kort →</button>
             </div>
         `;
 
@@ -588,37 +686,61 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
         const nextButton = document.getElementById('nextCardBtn');
         const feedbackDiv = document.getElementById('feedbackMsg');
 
-        function handleAnswer(selectedValue) {
+        function handleAnswer(selectedValue, selectedElement) {
             if (isAnswerLocked) return;
             isAnswerLocked = true;
 
             const isCorrect = (selectedValue === currentCorrectAnswer);
             if (isCorrect) {
                 totalScore++;
-                feedbackDiv.innerHTML = `<div class="feedback-block feedback-correct">✓ Rätt. “${escapeHtml(currentCorrectAnswer)}” är korrekt.</div>`;
+                // Build correct feedback with explanation
+                feedbackDiv.innerHTML = `
+                    <div class="feedback-block feedback-correct">
+                        <div class="feedback-row">
+                            <span class="feedback-icon">✓</span>
+                            <span class="feedback-text"><strong>Rätt svar!</strong> ${escapeHtml(currentCorrectAnswer)}</span>
+                        </div>
+                        <div class="explanation-text">
+                            📖 <strong>Varför:</strong> ${escapeHtml(currentExplanation)}
+                        </div>
+                    </div>
+                `;
             } else {
-                feedbackDiv.innerHTML = `<div class="feedback-block feedback-wrong">✗ Fel. Rätt svar: “${escapeHtml(currentCorrectAnswer)}”.</div>`;
+                // Wrong feedback: show correct answer + explanation + why chosen was wrong
+                const chosenText = selectedValue;
+                feedbackDiv.innerHTML = `
+                    <div class="feedback-block feedback-wrong">
+                        <div class="feedback-row">
+                            <span class="feedback-icon">○</span>
+                            <span class="feedback-text"><strong>Rätt svar:</strong> <span class="correct-answer-badge">${escapeHtml(currentCorrectAnswer)}</span></span>
+                        </div>
+                        <div class="explanation-text" style="border-top-color: rgba(0,0,0,0.08);">
+                            📖 <strong>Förklaring:</strong> ${escapeHtml(currentExplanation)}
+                        </div>
+                        <div class="wrong-choice-note">
+                            ⚡ Du valde: “${escapeHtml(chosenText)}”. Det stämmer inte eftersom texten pekar på annat.
+                        </div>
+                    </div>
+                `;
             }
 
-            // uppdatera score i footern
+            // Update score in footer
             const scoreSpan = document.querySelector('.score-text');
-            if (scoreSpan) scoreSpan.innerText = `${totalScore} / ${flashcards.length} rätt`;
+            if (scoreSpan) scoreSpan.innerText = `⭐ ${totalScore} / ${flashcards.length} rätt`;
 
-            // visuell styling + disable
+            // Visual highlights on options
             optionButtons.forEach(btn => {
                 btn.disabled = true;
                 const btnVal = btn.getAttribute('data-opt-value');
-                if (btnVal === currentCorrectAnswer && !isCorrect) {
-                    btn.style.border = "1px solid #2c7a64";
-                    btn.style.backgroundColor = "#eff9f4";
+                btn.classList.remove('option-correct-highlight', 'option-wrong-highlight');
+                if (btnVal === currentCorrectAnswer) {
+                    btn.classList.add('option-correct-highlight');
                 }
                 if (btnVal === selectedValue && !isCorrect) {
-                    btn.style.backgroundColor = "#fef0ea";
-                    btn.style.borderColor = "#c5614f";
+                    btn.classList.add('option-wrong-highlight');
                 }
                 if (isCorrect && btnVal === selectedValue) {
-                    btn.style.backgroundColor = "#eef6f2";
-                    btn.style.borderColor = "#2c7a64";
+                    btn.classList.add('option-correct-highlight');
                 }
             });
 
@@ -627,16 +749,21 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
 
         optionButtons.forEach(btn => {
             const optionValue = btn.getAttribute('data-opt-value');
-            btn.addEventListener('click', () => handleAnswer(optionValue));
+            btn.addEventListener('click', (e) => {
+                handleAnswer(optionValue, btn);
+            });
         });
 
         if (nextButton) {
-            nextButton.addEventListener('click', () => {
+            // Remove any old listeners by cloning? but we do fresh each render, fine.
+            const newNext = nextButton.cloneNode(true);
+            nextButton.parentNode.replaceChild(newNext, nextButton);
+            newNext.addEventListener('click', () => {
                 if (currentIndex + 1 <= flashcards.length) {
                     currentIndex++;
                     renderCurrentFlashcard();
                 } else {
-                    renderCurrentFlashcard(); // visar slutresultat
+                    renderCurrentFlashcard();
                 }
             });
         }
@@ -648,23 +775,23 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
         isAnswerLocked = false;
     }
 
-    // ====================== GENERERINGSHANTERING ======================
+    // ====================== GENERERING ======================
     async function onGenerateFlashcards() {
         const rawText = sourceTextarea.value.trim();
         if (!rawText) {
-            statusDiv.innerHTML = "Fyll i text för att skapa flashcards.";
-            statusDiv.style.background = "#fff1ec";
+            statusDiv.innerHTML = "📝 Fyll i text för att skapa flashcards med förklaringar.";
+            statusDiv.style.background = "#fff3ec";
             return;
         }
 
         let desired = parseInt(countInput.value, 10);
         if (isNaN(desired) || desired < 1) desired = 1;
-        if (desired > 8) desired = 8;
+        if (desired > 6) desired = 6;
         countInput.value = desired;
 
         generateBtn.disabled = true;
         const originalBtnLabel = generateBtn.innerHTML;
-        generateBtn.innerHTML = '<span class="loader-dot"></span> Genererar';
+        generateBtn.innerHTML = '<span class="loader-dot"></span> Genererar med AI';
 
         try {
             const newFlashcards = await fetchFlashcardsFromAI(rawText, desired);
@@ -672,15 +799,15 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
             flashcards = newFlashcards;
             resetQuizState();
             renderCurrentFlashcard();
-            statusDiv.innerHTML = `✅ ${flashcards.length} flashcards skapade. Svara på frågorna.`;
-            statusDiv.style.background = "#eff7f2";
+            statusDiv.innerHTML = `✅ ${flashcards.length} flashcards med förklaringar skapade. Välj svar — du får veta varför!`;
+            statusDiv.style.background = "#eefaf5";
         } catch (err) {
             console.error(err);
             flashcards = generateDemoFlashcards(rawText, desired);
             resetQuizState();
             renderCurrentFlashcard();
-            statusDiv.innerHTML = `⚠️ Reservläge: ${flashcards.length} frågor genererade.`;
-            statusDiv.style.background = "#fff3ed";
+            statusDiv.innerHTML = `⚡ Reservläge: ${flashcards.length} frågor med förklaringar. (AI offline)`;
+            statusDiv.style.background = "#fff4ea";
         } finally {
             generateBtn.disabled = false;
             generateBtn.innerHTML = originalBtnLabel;
@@ -697,7 +824,6 @@ Frågorna ska testa förståelse, nyckelbegrepp eller detaljer ur texten. Alla a
         });
     }
 
-    // Exempeltext (svensk kontext)
     const defaultExample = `Sveriges regeringsform är en av grundlagarna och reglerar den politiska makten. Riksdagen har 349 ledamöter och ansvarar för lagstiftning. Regeringen leds av statsministern och måste ha riksdagens förtroende. Grundlagarna skyddar även medborgerliga friheter som yttrandefrihet, tryckfrihet och mötesfrihet. Sverige är en parlamentarisk demokrati där val hålls vart fjärde år.`;
     sourceTextarea.value = defaultExample;
 
